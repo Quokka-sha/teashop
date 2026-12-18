@@ -1,0 +1,539 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>茶包小舖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* VOICE  可愛、溫暖的小茶舖，像一款像素風下午茶小遊戲
+   IDEA   遊戲裡的茶館商店：道具卡、像素對話框、計時條
+   PICTURE 像素畫：兩個杯子，茶包掛在杯緣，一杯綠、一杯紅，冒著熱氣
+   COLOUR 米白地、可可棕字、奶茶色選單；高山茶抹茶綠、紅茶草莓紅；點綴像素愛心；鼠標是圓潤貓掌
+   LAYOUT 標題＋像素畫 → 道具卡 → 配蛋糕 → 計時 → 店長 → 購買 → 問答 */
+@font-face{font-family:"Cubic11";src:url(cubic11.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;
+  --bg:#fdf8ef;--panel:#ffffff;--soft:#fdebee;--soft2:#fff3d6;--milk:#efe0cd;--heart:#f08ca0;--dot:#f3e2d6;
+  --ink:#4b3431;--muted:#7e6660;
+  --green:#5a9a48;--greenbg:#e5f2d6;
+  --red:#c93a52;--redbg:#fde0e5;
+  --px:"Cubic11","Noto Sans TC",monospace;--body:"Noto Sans TC",system-ui,sans-serif}
+:root.night{color-scheme:dark;
+  --bg:#211a1a;--panel:#2c2323;--soft:#2b2024;--soft2:#2a2419;--milk:#4e3b30;--heart:#f48fa3;--dot:#2e2526;
+  --ink:#f6ebe4;--muted:#c9b7b0;
+  --green:#93d17f;--greenbg:#253321;
+  --red:#f27f90;--redbg:#3b2228;
+}
+html{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+#line,#faq{scroll-margin-top:84px}
+body{margin:0;background:radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/28px 28px var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip}
+p,li,dd,dt,summary,h1,h2,h3,.tag,.coin,figcaption{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--px);font-weight:400;margin:0;line-height:1.25;text-wrap:balance}
+a{color:inherit}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(48px,7vw,80px)}
+.tag{font-family:var(--px);font-size:22px;color:var(--muted)}
+.tag::before{content:"";display:inline-block;width:3px;height:3px;margin:8px 30px 0 0;vertical-align:top;box-shadow:3px 0px 0 var(--heart),6px 0px 0 var(--heart),12px 0px 0 var(--heart),15px 0px 0 var(--heart),0px 3px 0 var(--heart),3px 3px 0 var(--heart),6px 3px 0 var(--heart),9px 3px 0 var(--heart),12px 3px 0 var(--heart),15px 3px 0 var(--heart),18px 3px 0 var(--heart),0px 6px 0 var(--heart),3px 6px 0 var(--heart),6px 6px 0 var(--heart),9px 6px 0 var(--heart),12px 6px 0 var(--heart),15px 6px 0 var(--heart),18px 6px 0 var(--heart),3px 9px 0 var(--heart),6px 9px 0 var(--heart),9px 9px 0 var(--heart),12px 9px 0 var(--heart),15px 9px 0 var(--heart),6px 12px 0 var(--heart),9px 12px 0 var(--heart),12px 12px 0 var(--heart),9px 15px 0 var(--heart)}
+.h2{font-size:clamp(33px,5vw,44px);margin-top:6px}
+/* 像素框：方角加階梯外框 */
+.pix{background:var(--panel);box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),8px 8px 0 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+.btn{font:22px var(--px);display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;border:0;cursor:pointer;box-shadow:0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink);margin:4px}
+.btn{transition:transform .12s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:translate(2px,2px)}
+.btn.alt{background:var(--panel);color:var(--ink)}
+:focus-visible{outline:4px dashed var(--red);outline-offset:6px}
+/* 茶包鼠標：白色濾紙茶包；平常綠標籤，可點的地方變粉色愛心標籤；首頁杯子：綠杯用綠標籤、紅杯用粉標籤 */
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44' viewBox='0 0 32 35.2'%3E%3Cpath d='M5.3 12.5C7 16.5 12 16 16 14.5' fill='none' stroke='%23b89a74' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='1' y='2' width='8.6' height='10.5' rx='1.8' fill='%235a9a48' stroke='%234b3431' stroke-width='1.4'/%3E%3Cpath d='M3.4 9.6c0-2.6 1.6-4.2 4-4.4-.1 2.6-1.6 4.2-4 4.4z' fill='%23fff'/%3E%3Cg transform='rotate%28-8 21.5 22.7%29'%3E%3Cpath d='M13.5 15.2l2-2h12l2 2v12.8a3.2 3.2 0 0 1-3.2 3.2h-9.6a3.2 3.2 0 0 1-3.2-3.2z' fill='%23ffffff' stroke='%234b3431' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14.3 17.4h14.4' stroke='%234b3431' stroke-width='.9' opacity='.3'/%3E%3Cpath d='M14.2 24c2.2-1.1 4.4.4 6.8-.3s4.8-.6 7 .2v4.1a2.5 2.5 0 0 1-2.5 2.5h-8.8a2.5 2.5 0 0 1-2.5-2.5z' fill='%23d8ebc6'/%3E%3Crect x='20.2' y='12.5' width='2.6' height='1.5' rx='.4' fill='%23c9c3bf'/%3E%3C/g%3E%3C/svg%3E") 2 3,auto}
+html body :is(a,button,summary,.btn,.seg button,#art[data-cup="1"]){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='44' viewBox='0 0 32 35.2'%3E%3Cpath d='M5.3 12.5C7 16.5 12 16 16 14.5' fill='none' stroke='%23b89a74' stroke-width='1.2' stroke-linecap='round'/%3E%3Crect x='1' y='2' width='8.6' height='10.5' rx='1.8' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.4'/%3E%3Cpath d='M5.3 6.4c-.8-.8-2.1-.3-2.1.8 0 .9 1.1 1.6 2.1 2.3 1-.7 2.1-1.4 2.1-2.3 0-1.1-1.3-1.6-2.1-.8z' fill='%23fff'/%3E%3Cg transform='rotate%2810 21.5 22.7%29'%3E%3Cpath d='M13.5 15.2l2-2h12l2 2v12.8a3.2 3.2 0 0 1-3.2 3.2h-9.6a3.2 3.2 0 0 1-3.2-3.2z' fill='%23ffffff' stroke='%234b3431' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M14.3 17.4h14.4' stroke='%234b3431' stroke-width='.9' opacity='.3'/%3E%3Cpath d='M14.2 24c2.2-1.1 4.4.4 6.8-.3s4.8-.6 7 .2v4.1a2.5 2.5 0 0 1-2.5 2.5h-8.8a2.5 2.5 0 0 1-2.5-2.5z' fill='%23fbd9df'/%3E%3Crect x='20.2' y='12.5' width='2.6' height='1.5' rx='.4' fill='%23c9c3bf'/%3E%3C/g%3E%3C/svg%3E") 2 3,pointer}
+/* 以下是停用的舊游標
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 32 32'%3E%3Cpath d='M26.5 16.5c4.5-.5 4.5 9 0 9' fill='none' stroke='%234b3431' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M10.5 18.5C7 18 4.5 14 3 9.5l2.4-.9c1.4 3.8 3.3 6.4 5.6 6.9' fill='%23fff8ee' stroke='%234b3431' stroke-width='1.4' stroke-linejoin='round'/%3E%3Crect x='9' y='14' width='18.5' height='14.5' rx='6.5' fill='%23fff8ee' stroke='%234b3431' stroke-width='1.5'/%3E%3Cpath d='M9.6 19.5h17.3v2.6H9.6z' fill='%235a9a48'/%3E%3Ccircle cx='13' cy='17' r='.8' fill='%23f1dfc4'/%3E%3Crect x='12' y='10.8' width='12.5' height='3.8' rx='1.6' fill='%235a9a48' stroke='%234b3431' stroke-width='1.4'/%3E%3Ccircle cx='18.25' cy='9.2' r='1.7' fill='%235a9a48' stroke='%234b3431' stroke-width='1.3'/%3E%3Ccircle cx='4.1' cy='8.9' r='1.9' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.1'/%3E%3Ccircle cx='4.1' cy='8.9' r='.55' fill='%234b3431'/%3E%3C/svg%3E") 6 13,auto}
+html body .scene{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5.3 12.5C7 17 12 15.5 15.5 13.5' fill='none' stroke='%234b3431' stroke-width='1.3' stroke-linecap='round'/%3E%3Crect x='1' y='2' width='8.6' height='10.5' rx='1.6' fill='%235a9a48' stroke='%234b3431' stroke-width='1.4'/%3E%3Ccircle cx='5.3' cy='7.3' r='1' fill='%23fff'/%3E%3Cg transform='rotate%28-8 20 21%29'%3E%3Crect x='13' y='12' width='14' height='18' rx='2.8' fill='%23f1dfc4' stroke='%234b3431' stroke-width='1.5'/%3E%3Cpath d='M13.8 16h12.4' stroke='%234b3431' stroke-width='1.1' opacity='.45'/%3E%3Cg fill='%23a57a4f'%3E%3Ccircle cx='17' cy='21' r='1'/%3E%3Ccircle cx='22' cy='20' r='.9'/%3E%3Ccircle cx='19.5' cy='25' r='1'/%3E%3Ccircle cx='24' cy='25.5' r='.9'/%3E%3Ccircle cx='16.6' cy='27' r='.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 2 2,auto}
+html body :is(a,button,summary,.btn,.seg button){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 32 32'%3E%3Cg transform='translate%281.2 0%29 rotate%28-22 18 19%29'%3E%3Cpath d='M26.5 16.5c4.5-.5 4.5 9 0 9' fill='none' stroke='%234b3431' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M10.5 18.5C7 18 4.5 14 3 9.5l2.4-.9c1.4 3.8 3.3 6.4 5.6 6.9' fill='%23fff8ee' stroke='%234b3431' stroke-width='1.4' stroke-linejoin='round'/%3E%3Crect x='9' y='14' width='18.5' height='14.5' rx='6.5' fill='%23fff8ee' stroke='%234b3431' stroke-width='1.5'/%3E%3Cpath d='M18.2 21.6c-1-1-2.6-.4-2.6 1 0 1.1 1.4 2 2.6 2.8 1.2-.8 2.6-1.7 2.6-2.8 0-1.4-1.6-2-2.6-1z' fill='%23f08ca0'/%3E%3Crect x='12' y='10.8' width='12.5' height='3.8' rx='1.6' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.4'/%3E%3Ccircle cx='18.25' cy='9.2' r='1.7' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.3'/%3E%3C/g%3E%3Cpath d='M3.8 19.6c-.9 1.4-1.4 2.3-1.4 3a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.6-1.4-3z' fill='%23a8865a' stroke='%234b3431' stroke-width='.8'/%3E%3Ccircle cx='2.7' cy='14.9' r='1.9' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.1'/%3E%3Ccircle cx='2.7' cy='14.9' r='.55' fill='%234b3431'/%3E%3C/svg%3E") 4 22,pointer}
+html body #art{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5.3 12.5C7 17 12 15.5 15.5 13.5' fill='none' stroke='%234b3431' stroke-width='1.3' stroke-linecap='round'/%3E%3Crect x='1' y='2' width='8.6' height='10.5' rx='1.6' fill='%23f08ca0' stroke='%234b3431' stroke-width='1.4'/%3E%3Cpath d='M5.3 6.4c-.8-.8-2.1-.3-2.1.8 0 .9 1.1 1.6 2.1 2.3 1-.7 2.1-1.4 2.1-2.3 0-1.1-1.3-1.6-2.1-.8z' fill='%23fff'/%3E%3Cg transform='rotate%2810 20 21%29'%3E%3Crect x='13' y='12' width='14' height='18' rx='2.8' fill='%23f1dfc4' stroke='%234b3431' stroke-width='1.5'/%3E%3Cpath d='M13.8 16h12.4' stroke='%234b3431' stroke-width='1.1' opacity='.45'/%3E%3Cg fill='%23a57a4f'%3E%3Ccircle cx='17' cy='21' r='1'/%3E%3Ccircle cx='22' cy='20' r='.9'/%3E%3Ccircle cx='19.5' cy='25' r='1'/%3E%3Ccircle cx='24' cy='25.5' r='.9'/%3E%3Ccircle cx='16.6' cy='27' r='.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 2 2,pointer}
+*/
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--milk);color:var(--ink)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;flex-wrap:wrap}
+nav .brand{font:22px var(--px);text-decoration:none}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav li a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font:18px var(--px);opacity:.8}
+nav li a:hover{opacity:1}
+nav li{display:flex;align-items:center}
+nav li+li::before{content:"｜";color:var(--muted);opacity:.6;font-size:16px}
+.mode{font:18px var(--px);min-height:40px;padding:0 12px;border:0;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+@media (max-width:600px){nav .in{gap:0 8px;padding-block:4px}nav ul{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav li{flex:none}nav li a{padding:0 8px;min-height:40px}.mode{min-height:36px}}
+</style>
+<nav aria-label="主選單"><div class="in">
+  <a class="brand" href="#top">茶包小舖</a>
+  <ul><li><a href="#buy">購買</a></li><li><a href="#tea">兩款茶</a></li><li><a href="#quiz">小遊戲</a></li><li><a href="#brew">怎麼泡</a></li><li><a href="#line">客服</a></li></ul><button class="mode" id="mode" aria-pressed="false">☾ 深色</button>
+</div></nav>
+
+<style>
+.hero{padding-block:clamp(36px,6vw,72px) clamp(48px,7vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr}}
+.hero .in>div:first-child{container-type:inline-size}
+.hero h1{font-size:clamp(34px,14.5cqi,66px);line-height:1.15}
+.nw{white-space:nowrap}
+.hero p{max-width:28em;color:var(--muted);margin:16px 0 0}
+.coin{display:inline-flex;gap:10px;align-items:center;margin-top:20px;padding:6px 14px;font:22px var(--px)}
+.coin small{display:block;font-size:16px;line-height:1.3;color:var(--muted);white-space:nowrap}
+.coin{line-height:1.25;padding:8px 16px}
+.coin i{width:16px;height:16px;background:#f2b631;box-shadow:inset -4px -4px 0 #c98a12;display:inline-block}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.scene{padding:12px;margin:4px}
+.scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:80/52;touch-action:manipulation}
+.scene .tip{margin:8px 0 0;text-align:center;font:16px var(--px);color:var(--muted)}
+</style>
+<header class="hero" id="top"><div class="in">
+  <div>
+    <div class="tag">一包起買 · 兩款可混搭</div>
+    <h1><span class="nw">一包茶，</span><br><span class="nw">配一份點心 ♡</span></h1>
+    <p>花香清爽的高山茶、蜜香柔順的日月潭阿薩姆紅茶。<br>做成茶包，下午茶、上班、宅在家的時候，都能隨手泡一杯。<br>熱泡、冷泡都可以，睡前丟一包進水壺，隔天就有冰茶喝。</p>
+    <div class="coin pix"><i></i><span>每包 NT$12<small>滿 240 免運 · 7-11 取貨付款</small></span></div>
+    <div class="cta"><a class="btn" href="#buy">我要買</a><a class="btn alt" href="#brew">泡茶計時器</a></div>
+  </div>
+  <div class="scene pix"><canvas id="art" width="80" height="52" role="img" aria-label="像素畫：兩個冒著熱氣的杯子，左邊掛著綠色茶包，右邊掛著紅色茶包，上方飄著小愛心"></canvas><p class="tip"><span class="nw">把茶包移到杯子上泡泡看 ♡</span><span class="nw">（手機點一下）</span></p></div>
+</div></header>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+.card{padding:24px;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:14px;margin:4px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card .kind{font:18px var(--px);padding:2px 10px;background:var(--cbg);color:var(--c)}
+.card h3{font-size:33px;color:var(--c)}
+.card p{margin:0}
+.stats{display:grid;gap:8px}
+.stat{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.stat span{color:var(--muted)}
+.bar{display:flex;gap:3px}
+.bar b{width:16px;height:12px;background:var(--line,color-mix(in srgb,var(--ink) 12%,transparent))}
+.bar b.on{background:var(--c)}
+.info{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;margin:0;font-size:15px;border-top:4px dotted color-mix(in srgb,var(--ink) 25%,transparent);padding-top:12px}
+.info dt{color:var(--muted)}.info dd{margin:0}
+.price{font:22px var(--px)}
+.cold{margin:40px 4px 0;padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center}
+.cold h3{font-size:26px}
+.cold ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.cold li{display:flex;gap:10px;align-items:center}
+.cold li b{font:18px var(--px);font-weight:400;width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none}
+</style>
+<section id="tea"><div class="in">
+  <div class="tag">兩款茶</div>
+  <h2 class="h2">清爽派，還是濃郁派？</h2>
+  <div class="cards">
+    <article class="card pix" style="--c:var(--green);--cbg:var(--greenbg)">
+      <div class="top"><h3>✿ 高山茶</h3><span class="kind">清爽 · 花香型</span></div>
+      <p>茶湯金黃透亮，有天然花香和高山的清新感，入口清爽、回甘持久。怕苦澀的人也很好入口。</p>
+      <div class="stats" data-v="2,4,5" aria-label="香氣濃度 2 格、清爽度 4 格、回甘 5 格"></div>
+      <dl class="info"><dt>產地</dt><dd>台灣</dd><dt>適合</dt><dd>下午茶、上班提神、冷泡</dd><dt>規格</dt><dd>1 包</dd><dt>價格</dt><dd class="price">NT$12</dd></dl>
+    </article>
+    <article class="card pix" style="--c:var(--red);--cbg:var(--redbg)">
+      <div class="top"><h3>✿ 日月潭阿薩姆紅茶</h3><span class="kind">柔順 · 蜜香型</span></div>
+      <p>茶湯棕紅，蜜香明顯，口感柔和順滑、帶淡淡甜味。直接喝很順，加鮮奶就是自己調的奶茶。</p>
+      <div class="stats" data-v="5,2,3" aria-label="香氣濃度 5 格、清爽度 2 格、回甘 3 格"></div>
+      <dl class="info"><dt>產地</dt><dd>南投日月潭</dd><dt>適合</dt><dd>下午茶、早餐、奶茶、冷泡</dd><dt>規格</dt><dd>1 包</dd><dt>價格</dt><dd class="price">NT$12</dd></dl>
+    </article>
+  </div>
+  <div class="cold pix"><h3>冷泡最簡單 ☆</h3><ol><li><b>1</b>1–2 包丟進 600 ml 冷開水</li><li><b>2</b>放冰箱 3–5 小時</li><li><b>3</b>隔天直接喝，冰冰涼涼</li></ol></div>
+</div></section>
+
+<style>
+.quiz{margin:32px 4px 0;padding:24px;display:grid;gap:18px}
+.qbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:320px}
+.qbar b{height:14px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.qbar b.on{background:var(--heart)}
+.qn{font:18px var(--px);color:var(--muted)}
+.qq{font-size:clamp(24px,3.5vw,30px)}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:600px){.qopts{grid-template-columns:1fr}}
+.qopts button{font:20px var(--px);min-height:64px;padding:10px 16px;border:0;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ink) 25%,transparent);text-align:left;transition:transform .12s}
+.qopts button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px var(--heart)}
+.qres{display:grid;gap:12px;padding:20px;background:var(--cbg)}
+.qres h3{font-size:clamp(28px,4vw,36px);color:var(--c)}
+.qres p{margin:0}
+.qres .who{font:18px var(--px);color:var(--muted)}
+.qres .acts{display:flex;flex-wrap:wrap;gap:8px}
+.gtabs{margin-top:24px}
+.fstart{display:grid;justify-items:center;gap:20px;text-align:center;padding-top:28px}
+.fstart p{margin:0;color:var(--muted)}
+.tube{width:72px;height:96px;background:var(--red);position:relative;box-shadow:inset -10px 0 0 color-mix(in srgb,#000 18%,transparent);transform-origin:50% 100%}
+.tube::before{content:"";position:absolute;left:12px;right:12px;top:-30px;height:30px;background:repeating-linear-gradient(90deg,#d9b98a 0 6px,transparent 6px 10px)}
+.tube::after{content:"籤";font:30px var(--px);color:#fff;position:absolute;inset:0;display:grid;place-items:center}
+.shake{animation:shk .14s steps(2) infinite}
+@keyframes shk{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+.fres .luck{font:clamp(44px,7vw,60px) var(--px);color:var(--c);line-height:1}
+.fres dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 10px;margin:0}
+.fres dt{color:var(--muted)}.fres dd{margin:0}
+</style>
+<section id="quiz"><div class="in">
+  <div class="tag">小遊戲</div>
+  <h2 class="h2">測一測、抽一支，今天喝哪款？</h2>
+  <div class="seg gtabs"><button id="tab-q" aria-pressed="true">🍵 測你是哪一派</button><button id="tab-f" aria-pressed="false">🔮 今日茶籤</button></div>
+  <div class="quiz pix" id="qbox" aria-live="polite"></div>
+  <div class="quiz pix" id="fbox" aria-live="polite" hidden></div>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+@media (max-width:700px){.pairs{grid-template-columns:1fr}}
+.pair{padding:24px;display:grid;gap:12px;margin:4px}
+.pair h3{font-size:22px;display:flex;gap:10px;align-items:center}
+.pair h3 i{width:16px;height:16px;background:var(--c);flex:none}
+.pair p{margin:0;color:var(--muted)}
+.pair ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pair li{font:18px var(--px);padding:4px 12px;background:var(--cbg)}
+</style>
+<section id="cake"><div class="in">
+  <div class="tag">配點心</div>
+  <h2 class="h2">兩款都適合配點心，配法不一樣</h2>
+  <div class="pairs">
+    <div class="pair pix" style="--c:var(--green);--cbg:var(--greenbg)">
+      <h3><i></i>高山茶 × 清爽的點心</h3>
+      <p>清爽有花香，不會蓋過點心本身的味道。</p>
+      <ul><li>戚風蛋糕</li><li>檸檬塔</li><li>蘇打餅乾</li><li>水果</li></ul>
+    </div>
+    <div class="pair pix" style="--c:var(--red);--cbg:var(--redbg)">
+      <h3><i></i>阿薩姆紅茶 × 濃郁的點心</h3>
+      <p>蜜香柔順，剛好解掉奶油和巧克力的膩。</p>
+      <ul><li>巧克力蛋糕</li><li>起司蛋糕</li><li>奶油餅乾</li><li>厚片吐司</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.brew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:32px;padding:24px;margin-inline:4px}
+@media (max-width:760px){.brew{grid-template-columns:1fr}}
+.ctrl{display:grid;gap:18px;align-content:start}
+.ctrl h3{font-size:18px;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:18px var(--px);min-height:44px;padding:0 14px;border:0;cursor:pointer;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ink) 25%,transparent)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.steps{margin:0;padding-left:22px;display:grid;gap:4px}
+.timer{display:grid;justify-items:center;align-content:center;gap:16px;text-align:center;background:var(--bg);padding:24px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--ink) 15%,transparent)}
+.clock{font:55px var(--px);line-height:1;font-variant-numeric:tabular-nums}
+.clock.small{font-size:33px}
+.meter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;width:100%;max-width:320px}
+.meter b{height:22px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.meter b.on{background:var(--c,var(--green))}
+.timer small{color:var(--muted)}
+</style>
+<section id="brew"><div class="in">
+  <div class="tag">怎麼泡</div>
+  <h2 class="h2">選茶、選泡法，按下計時</h2>
+  <div class="brew pix">
+    <div class="ctrl">
+      <div><h3>哪一款</h3><div class="seg"><button id="t-oolong" aria-pressed="true">高山茶</button><button id="t-black" aria-pressed="false">阿薩姆紅茶</button></div></div>
+      <div><h3>怎麼泡</h3><div class="seg"><button id="w-cold" aria-pressed="false">冷泡</button><button id="w-hot" aria-pressed="true">熱泡</button><button id="w-milk" aria-pressed="false">奶茶</button></div></div>
+      <div><h3>步驟</h3><ol class="steps" id="steps"></ol></div>
+    </div>
+    <div class="timer" id="timer">
+      <div class="clock" id="clock" aria-live="polite">5:00</div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <button class="btn" id="go">開始計時</button>
+      <small id="hint">時間到就把茶包拿起來，泡太久會苦</small>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#story{position:relative;overflow:hidden}
+.paw{position:absolute;width:3px;height:3px;color:var(--heart);opacity:.35;transform:rotate(var(--r)) scale(1.6);box-shadow:3px 0px 0 currentColor,6px 0px 0 currentColor,12px 0px 0 currentColor,15px 0px 0 currentColor,0px 3px 0 currentColor,3px 3px 0 currentColor,6px 3px 0 currentColor,9px 3px 0 currentColor,12px 3px 0 currentColor,15px 3px 0 currentColor,18px 3px 0 currentColor,0px 6px 0 currentColor,3px 6px 0 currentColor,6px 6px 0 currentColor,9px 6px 0 currentColor,12px 6px 0 currentColor,15px 6px 0 currentColor,18px 6px 0 currentColor,3px 9px 0 currentColor,6px 9px 0 currentColor,9px 9px 0 currentColor,12px 9px 0 currentColor,15px 9px 0 currentColor,6px 12px 0 currentColor,9px 12px 0 currentColor,12px 12px 0 currentColor,9px 15px 0 currentColor}
+.story{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:center}
+@media (max-width:700px){.story{grid-template-columns:1fr}}
+.cat{margin:4px;padding:10px;display:grid;gap:10px}
+.cat img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;image-rendering:auto}
+.cat figcaption{font:18px var(--px);text-align:center}
+.bubble{padding:20px 22px;margin:4px;position:relative}
+.bubble .who{font:18px var(--px);color:var(--muted);margin-bottom:6px}
+.quote{font:clamp(26px,4vw,33px)/1.4 var(--px);margin:0}
+.story p{margin:14px 0 0;max-width:34em}
+</style>
+<section id="story"><i class="paw" aria-hidden="true" style="left:5%;top:14%;--r:-20deg"></i><i class="paw" aria-hidden="true" style="right:7%;top:9%;--r:15deg"></i><i class="paw" aria-hidden="true" style="right:14%;bottom:10%;--r:-8deg"></i><div class="in story">
+  <figure class="cat pix"><img src="cat.jpg" alt="店長雞腿（小名棒棒）：咖啡色和白色的長毛貓，藍眼睛，從外出包裡看著鏡頭" width="640" height="800"><figcaption>店長 雞腿（小名棒棒）</figcaption></figure>
+  <div>
+    <div class="tag">店長的話</div>
+    <div class="bubble pix" style="margin-top:12px"><div class="who">雞腿：（ =ˇωˇ= ）</div><p class="quote" style="margin:0">你多喝一包茶，<br>我就離罐罐近一步。</p></div>
+    <p>我是 YiShA ✿ 一天沒泡茶就渾身不對勁 ( ˘ω˘ ) ♡<br>有一次朋友送我 30 包，沒多久就喝完了。怕以後喝不到，我特地從北部跑去南投，一口氣買了 200 包。老闆發現我是真的太愛，聊著聊著就談成了合作，把茶帶到更多人手上。</p>
+    <p>收入會拿來照顧家裡的貓咪雞腿，牠的小名叫棒棒。<br>雞腿貓貓感謝你的支持 ♥</p>
+  </div>
+</div></section>
+
+<style>
+.buybox{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"way rows" "line line" "faq faq";gap:32px;margin-top:32px}
+.buybox>.way{grid-area:way;align-content:center}.buybox>.rows{grid-area:rows;display:flex;flex-direction:column;justify-content:center}.buybox>.line{grid-area:line}.buybox>.faq{grid-area:faq}
+@media (max-width:760px){.buybox{grid-template-columns:1fr;grid-template-areas:"way" "rows" "line" "faq"}}
+.way{padding:24px;display:grid;gap:14px;margin:4px}
+.way h3{font-size:33px}
+.way p{margin:0;color:var(--muted)}
+.way .btn{justify-self:start}
+.rows{margin:4px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:4px dotted color-mix(in srgb,var(--ink) 20%,transparent)}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{font:20px var(--px);font-weight:400;text-align:right;white-space:nowrap}
+.line{margin:4px;padding:20px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.line h3{font-size:22px}
+.line p{margin:6px 0 10px;color:var(--muted)}
+.line .btn{margin:4px 0}
+.line .lid{margin:12px 0 0;color:var(--ink)}
+.line .lid b{font:20px var(--px);font-weight:400}
+.line .mail{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.qr{width:128px;height:128px;image-rendering:pixelated;background:#fff;padding:6px;flex:none}
+@media (max-width:760px){.qr{display:none}}
+</style>
+<section id="buy"><div class="in">
+  <div class="tag">購買</div>
+  <h2 class="h2">在 7-11 賣貨便下單，門市取貨付款</h2>
+  <div class="buybox">
+    <div class="way pix">
+      <h3>7-11 賣貨便</h3>
+      <p>兩款可以一起買，選好數量後到你指定的 7-11 門市取貨再付款。滿 NT$240 免運，未滿依賣貨便運費計算。</p>
+      <a class="btn" href="https://myship.7-11.com.tw/cart/confirm/GM2403293719717" target="_blank" rel="noopener">前往賣貨便下單</a>
+    </div>
+    <div class="rows pix" aria-label="購買資訊">
+      <div class="row"><span>每包</span><b>NT$12</b></div>
+      <div class="row"><span>免運</span><b>滿 NT$240（20 包）</b></div>
+      <div class="row"><span>出貨</span><b>下單後 7 天內</b></div>
+      <div class="row"><span>付款方式</span><b>取貨付款</b></div>
+      <div class="row"><span>客服諮詢</span><b><a href="https://lin.ee/SG4nYr0" target="_blank" rel="noopener">LINE @776pjipe</a></b></div>
+    </div>
+    <div class="line pix" id="line">
+      <div><h3>客服諮詢｜官方 LINE</h3><p>下單、出貨、商品有任何問題，加 LINE 好友直接問。</p><a class="btn" href="https://lin.ee/SG4nYr0" target="_blank" rel="noopener">加 LINE 好友</a><p class="lid">LINE ID：<b>@776pjipe</b></p><p class="lid">Mail：<b>romanceouo@gmail.com</b></p></div>
+      <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQAAAAAVtjufAAAEa0lEQVR42t2YMW/bVhDHf2SMhCoS6AnwYA6umKIFMhVRphgoqgfEQ8Z+gAyNkLkIig5tFz03TajFSD5A0eYzdGmHACVgAdGUZvQoCwacoUDIpGgplOR1ICVRtGTLbpf2AQLI0+Pdn//7372TLGHRimwWr/+OPbUsyxPDFptfPDYv2bEsB5AQqCftTHWdu5fbfgZYEtqEQDxzkAECNkMgmdkTAFPEzWxwzLpt0AAEIKYrmSXTFdZFgnZog8HqQm8MIxXBdbgONhaggdgA4Qx/9c00OMOqVU0u1iYXX2J4Nyzzk1re3DPWWm5PCCESr18z6dUeQpbb46U8xyfzr6BRxVNnyBG8IJrfH4mHx+6NRX5CzOvz5r0cN+TtqvpJtXjUTNrqLd4fzu13FvopWxtgYed4LnKdCwFD/sx5MH6+35IA0eICqR5AN57FzQo9EEz9ZyfgD0qWAGIPGwF2bG1dM2Dr2wzztxADlPUJ0A7tXMGp7o1Ro1T3nFxza3hFlNifj6vKqisuDTbOPEEXio9kQHcWVwKoS8j0/ubRd2VUk6tM3XJmj4Xn7w+OWS8XwdK+J+72lU6PHn1FeqNH3yPVuZ9kyvPropGcElcfq1PrzP32gbuteNjyG9tqpBBPap0JnjPxsF0o1zFgAEvZJ+IZcKhGIC7e6An+Fl7u5xlDAGITYmB/FR6Or7PzIK6pmR5+Y7tmUi2NPdeoRfpnxbw4ppybE/C4h5ufyySTogcc7hqQbOOWczVpT2Ta3JODy+3w7P3K4unWJ7OvvTVs85ap/uvJRvcRzTn9q2ml4zekxEO+hkt4CJfiaQ6nXktxLz1qLqy7ZD4vHuP3irsDj6h/zP/HS+I2q/a1nGVlSi2khOf+xTKeAf3UpLrY6jdwTaHPSZ3m3amiz0jlOBfU6Rwnk0hc3uherPBfZIqd8v6sKfWDb9tThHvx3X/Ur1atl8H4MDW7N8QlNan2Ne69XYPNMz5NgliITQIwlDAzwZnjIkfJUSIvvpKbkkjW/bUtH739vhsux9MfG0YPW9CvdYiIxO0A9vEaPaVOdXXOUafx8Oopj78ebL3ahDcvx6T8kPNw5z5//PTL/p3fDK9/jknMZ8G5+udTxTuWdsw6NLQDGH1i/+wzSlu+x7ij3viNfsHDs/K+Fc8R/oVzZDLnNLbHnVT3kJo51zkyO08LJJO+EZTHitk5ngDNpP083ovvJi0/lKbUJbT5HXgFQWzmeQgrHWYSd7hEn8H8PDOt06Arsgi/ZaCbtnyvr0ZEPcr9Uy/Qp71iXiY8PBCRYAEexpaHaPKB4vnWwL33pJi3w3y4C4Fg/68wM6vN2wvmXlvD+wpb3/7xg/VvPgTkQcilhXgA0pbv9scdIt/rM5rzX/09cjZ9nhJ3uT59DwUHfmNPoU6Ju2wOV3kqFTS4dmpepjww4o14VM7Tqj5XmsNLdbojBrv6ULRct7m3qBcZxRUNUsv7hrckbmUOn9odYIPyvFfUqZkdbrO41v/0f4C/ARL59nY9w+AuAAAAAElFTkSuQmCC" alt="官方 LINE 加好友 QR code" width="180" height="180">
+    </div>
+    <div class="faq" id="faq"><h3>常見問題</h3><div class="qs">
+    <details class="pix"><summary>多久會出貨？</summary><p>下單後 7 天內出貨。寄出後大約 2–3 天會到你選的 7-11 門市，到貨時會收到簡訊通知。</p></details>
+    <details class="pix"><summary>可以冷泡嗎？</summary><p>兩款都可以。1–2 包放進 600 ml 冷開水，冰箱冷藏 3–5 小時就能喝，睡前泡、隔天剛好。</p></details>
+    <details class="pix"><summary>可以兩款一起買嗎？</summary><p>可以，在賣貨便分別選數量就好，兩款合計滿 NT$240 就免運。</p></details>
+    <details class="pix"><summary>茶包怎麼保存？</summary><p>放在陰涼乾燥的地方，避開陽光和濕氣，開封後盡快喝完。</p></details></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faq h3{font-size:26px;margin:4px 4px 0}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-items:start}
+@media (max-width:760px){.qs{grid-template-columns:1fr}}
+details{padding:14px 20px;margin:16px 4px 0}
+summary{cursor:pointer;font:20px var(--px);min-height:32px;list-style:none;display:flex;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶";font-size:14px;line-height:2;color:var(--muted)}
+details[open] summary::before{content:"▼"}
+details p{margin:8px 0 0;color:var(--muted)}
+footer{padding-block:28px 40px;font:18px var(--px);background:var(--milk);color:var(--ink)}
+footer .in{display:flex;gap:8px 18px;flex-wrap:wrap}
+</style>
+
+
+<footer><div class="in"><span>茶包小舖 ✿ 台灣茶，小量販售</span><a href="https://www.instagram.com/yisha._" target="_blank" rel="noopener">IG @yisha._</a><a href="https://www.twitch.tv/yisha_1" target="_blank" rel="noopener">Twitch 實況</a><span>Email：romanceouo@gmail.com</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* 深淺色切換：每次打開都是淺色 */
+const root=document.documentElement,mb=$('mode');
+function setMode(n){root.classList.toggle('night',n);mb.textContent=n?'☀ 淺色':'☾ 深色';mb.setAttribute('aria-pressed',String(n));}
+setMode(false);
+mb.onclick=()=>setMode(!root.classList.contains('night'));
+
+/* 道具卡的能力值格子 */
+const labels=['香氣濃度','清爽度','回甘'];
+document.querySelectorAll('.stats').forEach(el=>{
+  const v=el.dataset.v.split(',').map(Number);
+  el.innerHTML=labels.map((l,i)=>`<div class="stat"><span>${l}</span><div class="bar">${[1,2,3,4,5].map(n=>`<b class="${n<=v[i]?'on':''}"></b>`).join('')}</div></div>`).join('');
+});
+
+/* 像素畫：兩杯茶，茶包掛在杯緣 */
+const cv=$('art'),g=cv.getContext('2d');
+const dark=()=>document.documentElement.classList.contains('night');
+function P(c,x,y,w=1,h=1){g.fillStyle=c;g.fillRect(x,y,w,h)}
+const st=[{d:0,s:0,tap:0},{d:0,s:0,tap:0}];let hov=-1,hp=[];
+function mix(a,b,t){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function bag(x,y,tag){const o='#4b3431';P(o,x,y,9,1);P(o,x,y+1,1,7);P(o,x+8,y+1,1,7);P(o,x,y+8,9,1);P(tag,x+1,y+1,7,7);P('#ffffff',x+2,y+2,2,1);P(o,x+3,y+4,1,1);P(o,x+5,y+4,1,1);P(o,x+3,y+6,3,1)}
+function cup(x,tea,teaDark,tag,f,d,s,q,a){
+  const out='#4b3431',cup='#ffffff',sh='#efe2da',dip=d>.5;
+  if(dip){const by=Math.round(10+d),ty=by-11,oc='#4b3431';
+    P(oc,x+8,ty,5,1);P(oc,x+8,ty+1,1,3);P(oc,x+12,ty+1,1,3);P(oc,x+8,ty+4,5,1);P(tag,x+9,ty+1,3,3);P('#ffffff',x+9,ty+1,1,1);
+    P('#a8865a',x+10,ty+5,1,by-ty-5);
+}
+  P(out,x,24,24,1);P(out,x,25,1,16);P(out,x+23,25,1,16);P(out,x+1,41,22,1);P(out,x+2,42,20,1);
+  P(cup,x+1,25,22,16);P(sh,x+18,26,4,15);
+  const t1=mix(tea,teaDark,s*.6);P(t1,x+2,26,20,3);P(mix(teaDark,'#2a1a14',s*.25),x+2,28,20,1);
+  if(dip){const by=Math.round(10+d),oc='#4b3431',C=(c,X,Y,w=1,h=1)=>{const e=Math.min(Y+h,27);if(e>Y)P(c,X,Y,w,e-Y)};
+    const pf=mix('#fbf3e2',tea,.12),lf=mix(tea,'#7a5634',.45),ld=mix(lf,'#3b2a1c',.35);
+    C(oc,x+8,by,5,1);C(oc,x+7,by+1,1,1);C(oc,x+13,by+1,1,1);C(pf,x+8,by+1,5,1);C('#9a9a9a',x+10,by+1);
+    C(oc,x+6,by+2,1,8);C(oc,x+14,by+2,1,8);C(pf,x+7,by+2,7,8);C(oc,x+7,by+10,7,1);
+    C(lf,x+7,by+5,7,5);C(ld,x+8,by+6);C(ld,x+11,by+5);C(ld,x+12,by+7);C(ld,x+9,by+8);C(mix(pf,'#ffffff',.6),x+8,by+2,1,2)}
+  if(dip&&d>8){const rp=mix(t1,'#ffffff',.35);P(rp,x+4+(f%2),27,2,1);P(rp,x+17-(f%2),27,2,1)}
+  P(out,x+24,28,4,1);P(out,x+27,29,1,7);P(out,x+24,36,4,1);
+  if(dip&&a>0){const fc=mix('#ffffff','#4b3431',a),bl=mix('#ffffff','#f5a3b5',a);
+    P(fc,x+5,32);P(fc,x+6,33);P(fc,x+7,34);P(fc,x+6,35);P(fc,x+5,36);
+    P(fc,x+18,32);P(fc,x+17,33);P(fc,x+16,34);P(fc,x+17,35);P(fc,x+18,36);
+    if(x>40){P(fc,x+11,33,2,1);P(fc,x+10,34,1,2);P(fc,x+13,34,1,2);P(fc,x+11,36,2,1)}else{P(fc,x+10,34,1,2);P(fc,x+13,34,1,2);P(fc,x+11,36,2,1)}
+    P(bl,x+3,38,3,1);P(bl,x+18,38,3,1)}
+  const str='#a8865a',o='#4b3431';
+  if(!dip){P(str,x+5,22,1,4);P(str,x-1,22,6,1);P(str,x-1,23,1,7);bag(x-5,30,tag)}
+  const sm=[[x+12,f],[x+16,(f+2)%4],[x+20,(f+1)%4]];
+  if(!q&&!dip)sm.forEach(([sx,k])=>{for(let i=0;i<3;i++){const yy=20-i*3-k;if(yy>13)P('#c9bcc6',sx+(i%2),yy,1,2)}});
+}
+let frame=0;
+function draw(){
+  const D=dark();
+  P(D?'#2c2323':'#fff3d6',0,0,80,52);
+  for(let i=0;i<80;i+=8)P(D?'#33292a':'#fbe6c4',i+(frame%2?4:0),2,2,2);
+  P(D?'#4a3a52':'#e8b99a',0,43,80,9);P(D?'#5a4862':'#f0c9ad',0,43,80,2);
+  for(let i=0;i<80;i+=6)P(D?'#3d2f44':'#dba98a',i,47,3,1);
+  cup(9,D?'#93d17f':'#5a9a48','#3c7a46','#86c98c',frame,st[0].d,st[0].s,st[0].q,st[0].a||0);
+  cup(47,D?'#f27f90':'#c93a52','#9c2a40','#f08a98',(frame+2)%4,st[1].d,st[1].s,st[1].q,st[1].a||0);
+  const hc=D?'#f48fa3':'#f08ca0';
+  const heart=(x,y)=>{P(hc,x,y,2,1);P(hc,x+3,y,2,1);P(hc,x,y+1,5,1);P(hc,x+1,y+2,3,1);P(hc,x+2,y+3)};
+  heart(39,9-(frame%2));heart(74,15-((frame+1)%2));
+  hp.forEach(h=>{const j=Math.round(h.x),k=Math.round(h.y);P(hc,j,k);P(hc,j+2,k);P(hc,j,k+1,3,1);P(hc,j+1,k+2)});
+}
+draw();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 杯子互動：滑過去（手機點一下）茶包會泡進杯子，茶色變深、冒愛心 */
+let lastT=0,lastF=0;
+function artLoop(now){
+  requestAnimationFrame(artLoop);
+  if(now-lastT<50)return;lastT=now;
+  if(!reduce&&now-lastF>450){frame=(frame+1)%4;lastF=now}
+  st.forEach((c,i)=>{const on=hov===i||now<c.tap;c.d+=((on?10:0)-c.d)*.12;if(c.d<.3)c.d=0;
+    c.q=false;
+    c.a=on&&c.d>9.3?Math.min(1,(c.a||0)+.035):Math.max(0,(c.a||0)-.2);
+    if(on){c.s=Math.min(1,c.s+.02)}
+    else c.s=Math.max(0,c.s-.004)});
+  hp.forEach(h=>{h.y-=.5;h.t++});hp=hp.filter(h=>h.t<34);
+  draw();
+}
+requestAnimationFrame(artLoop);
+function which(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*80,y=(e.clientY-r.top)/r.height*52;if(y<4||y>46)return -1;if(x<40)return 0;return 1}
+cv.addEventListener('pointermove',e=>{cv.dataset.cup=which(e);if(e.pointerType==='mouse')hov=which(e)});
+cv.addEventListener('pointerleave',()=>{hov=-1;cv.dataset.cup=-1});
+cv.addEventListener('pointerdown',e=>{const i=which(e);if(i>=0)st[i].tap=performance.now()+4500});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+
+/* 泡茶計時 */
+const G={
+ oolong:{hot:{sec:300,steps:['放一包茶包進杯子','沖 300 ml 滾水','泡 5–6 分鐘，輕輕晃動茶包','到喜歡的濃度就拿起茶包']},
+         cold:{sec:0,steps:['1–2 包茶包放進 600 ml 瓶子','倒滿冷開水','放冰箱冷藏 3–5 小時','睡前泡，隔天早上就能喝']},
+         milk:{sec:0,steps:['高山茶比較清淡，不建議做奶茶','想喝奶茶請選阿薩姆紅茶']}},
+ black:{hot:{sec:300,steps:['放一包茶包進杯子','沖 300 ml 滾水','泡 5–6 分鐘，輕輕晃動茶包','到喜歡的濃度就拿起茶包']},
+        cold:{sec:0,steps:['1–2 包茶包放進 600 ml 瓶子','倒滿冷開水','放冰箱冷藏 3–5 小時','冷泡紅茶比較不澀，睡前泡隔天喝']},
+        milk:{sec:300,steps:['兩包茶包放進杯子','沖 150 ml 滾水','泡 5 分鐘讓茶夠濃','拿起茶包，倒入 150 ml 鮮奶']}}
+};
+let tea='oolong',way='hot',left=0,total=0,tick=null;
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+$('meter').innerHTML='<b></b>'.repeat(12);
+const segs=[...$('meter').children];
+function fill(r){const n=Math.round(r*12);segs.forEach((b,i)=>b.classList.toggle('on',i<n))}
+function stop(){clearInterval(tick);tick=null;$('go').textContent='開始計時'}
+function show(){
+  const g2=G[tea][way];$('steps').innerHTML=g2.steps.map(s=>`<li>${s}</li>`).join('');
+  stop();total=left=g2.sec;
+  $('timer').style.setProperty('--c',tea==='black'?'var(--red)':'var(--green)');
+  $('clock').classList.toggle('small',!g2.sec);
+  if(g2.sec){$('clock').textContent=mmss(g2.sec);$('go').hidden=false;$('meter').hidden=false;$('hint').textContent='時間到就把茶包拿起來，泡太久會苦'}
+  else{$('clock').textContent=way==='cold'?'3–5 小時':'—';$('go').hidden=true;$('meter').hidden=true;$('hint').textContent=way==='cold'?'冷泡不用計時，睡前泡、早上喝':'換成阿薩姆紅茶試試'}
+  fill(0);
+  ['t-oolong','t-black'].forEach(i=>$(i).setAttribute('aria-pressed',i==='t-'+tea));
+  ['w-hot','w-cold','w-milk'].forEach(i=>$(i).setAttribute('aria-pressed',i==='w-'+way));
+}
+$('t-oolong').onclick=()=>{tea='oolong';show()};$('t-black').onclick=()=>{tea='black';show()};
+$('w-hot').onclick=()=>{way='hot';show()};$('w-cold').onclick=()=>{way='cold';show()};$('w-milk').onclick=()=>{way='milk';show()};
+$('go').onclick=()=>{
+  if(tick){stop();return}
+  if(left<=0)left=total;
+  $('go').textContent='暫停';
+  tick=setInterval(()=>{left--;$('clock').textContent=mmss(Math.max(0,left));fill(1-left/total);
+    if(left<=0){stop();$('clock').textContent='好了！♡';$('hint').textContent='把茶包拿起來，配點心吧';$('go').textContent='再泡一杯'}},1000);
+};
+show();
+
+/* 茶包測驗：g＝高山茶，r＝紅茶 */
+const Q=[
+ ['下午三點肚子餓，你會拿？',['🍋 水果、蘇打餅','g'],['🍫 巧克力、起司蛋糕','r']],
+ ['手搖飲你最常點？',['🍃 四季春、青茶','g'],['🧋 奶茶、紅茶拿鐵','r']],
+ ['你比較喜歡哪種香味？',['🌸 花香、草地的味道','g'],['🍯 蜂蜜、焦糖的味道','r']],
+ ['放假的早上，你想？',['⛰️ 出門走走吹風','g'],['🛏️ 窩在被子裡','r']],
+ ['店長雞腿要午睡，你推薦牠睡哪？',['🌿 涼涼的窗邊','g'],['☀️ 暖暖的毯子上','r']]
+];
+const R={
+ g:{c:'var(--green)',bg:'var(--greenbg)',name:'✿ 清爽花香派',txt:'你喜歡清清爽爽、不膩口的味道。推薦你<b>高山茶</b>：天然花香、回甘持久，冷泡一瓶放冰箱最適合你。',t:'oolong'},
+ r:{c:'var(--red)',bg:'var(--redbg)',name:'✿ 蜜香濃郁派',txt:'你喜歡香香甜甜、暖暖的感覺。推薦你<b>日月潭阿薩姆紅茶</b>：蜜香明顯、口感柔順，加鮮奶就是自己的奶茶。',t:'black'},
+ m:{c:'var(--red)',bg:'var(--soft)',name:'✿ 兩種都想要派',txt:'清爽和濃郁你都愛，那就不用選！<b>兩款混搭</b>，各 10 包剛好 20 包，滿 NT$240 免運。',t:''}
+};
+let qi=0,qg=0;
+const qbox=$('qbox');
+function qShow(){
+  const bar='<div class="qbar" aria-hidden="true">'+Q.map((_,i)=>`<b class="${i<qi?'on':''}"></b>`).join('')+'</div>';
+  if(qi<Q.length){
+    const [q,a,b]=Q[qi];
+    qbox.innerHTML=`${bar}<div class="qn">第 ${qi+1} 題 / ${Q.length}</div><h3 class="qq">${q}</h3><div class="qopts"><button data-k="${a[1]}">${a[0]}</button><button data-k="${b[1]}">${b[0]}</button></div>`;
+    qbox.querySelectorAll('.qopts button').forEach(btn=>btn.onclick=()=>{if(btn.dataset.k==='g')qg++;qi++;qShow()});
+    return;
+  }
+  const k=qg>=4?'g':qg<=1?'r':'m',r=R[k];
+  qbox.innerHTML=`${bar}<div class="qres" style="--c:${r.c};--cbg:${r.bg}"><div class="qn">你的結果是</div><h3 tabindex="-1" id="qh">${r.name}</h3><p>${r.txt}</p><div class="who">雞腿：選好了就去下單喵 ♡（ =ˇωˇ= ）</div><div class="acts"><a class="btn" href="#buy">去下單</a><button class="btn alt" id="qbrew">看怎麼泡</button><button class="btn alt" id="qagain">再測一次</button></div></div>`;
+  $('qh').focus({preventScroll:true});
+  $('qagain').onclick=()=>{qi=0;qg=0;qShow()};
+  $('qbrew').onclick=()=>{if(r.t){tea=r.t;way='hot';show()}$('brew').scrollIntoView({behavior:'smooth'})};
+}
+qShow();
+
+/* 分頁切換 */
+function gtab(f){$('qbox').hidden=f;$('fbox').hidden=!f;$('tab-q').setAttribute('aria-pressed',String(!f));$('tab-f').setAttribute('aria-pressed',String(f))}
+$('tab-q').onclick=()=>gtab(false);$('tab-f').onclick=()=>gtab(true);
+
+/* 今日茶籤：每台裝置每天抽一次 */
+const F=[
+ ['大吉','g','好事會自己找上門，記得留點空檔給自己。','檸檬塔'],
+ ['大吉','r','今天做什麼都順，獎勵自己一杯奶茶吧。','起司蛋糕'],
+ ['大吉','g','今天的你閃閃發亮，適合嘗試新東西。','戚風蛋糕'],
+ ['中吉','g','腦袋有點滿，泡杯茶放空五分鐘再繼續。','蘇打餅乾'],
+ ['中吉','r','今天適合跟朋友聊天，好心情會互相傳染。','奶油餅乾'],
+ ['中吉','g','出門走走會有小驚喜，冷泡一瓶帶著走。','水果'],
+ ['中吉','r','有人在默默關心你，記得回個訊息。','起司蛋糕'],
+ ['小吉','r','早上慢一點也沒關係，先吃早餐再說。','厚片吐司'],
+ ['小吉','g','事情一件一件來，不用一次做完。','戚風蛋糕'],
+ ['小吉','r','天氣涼涼的，熱熱的紅茶最適合今天。','巧克力蛋糕'],
+ ['吉','g','平凡的一天也很好，認真喝完這杯茶。','蘇打餅乾'],
+ ['吉','r','累了就早點睡，雞腿店長也在睡。','奶油餅乾']
+];
+const today=new Date().toLocaleDateString('sv');
+function fLoad(){try{const s=JSON.parse(localStorage.getItem('teaFortune')||'null');return s&&s.d===today?s.i:null}catch(e){return null}}
+function fSave(i){try{localStorage.setItem('teaFortune',JSON.stringify({d:today,i}))}catch(e){}}
+const fbox=$('fbox');
+function fResult(i,again){
+  const [luck,k,msg,snack]=F[i],G2=k==='g';
+  fbox.innerHTML=`<div class="qres fres" style="--c:${G2?'var(--green)':'var(--red)'};--cbg:${G2?'var(--greenbg)':'var(--redbg)'}"><div class="qn">${today.replace(/-/g,'/')} 的茶籤</div><div class="luck" tabindex="-1" id="fh">${luck}</div><p>${msg}</p><dl><dt>今日推薦茶</dt><dd>${G2?'高山茶':'日月潭阿薩姆紅茶'}</dd><dt>幸運點心</dt><dd>${snack}</dd></dl><div class="who">雞腿：明天再來抽喵 ♡（ =ˇωˇ= ）</div>${again?'<div class="qn">今天已經抽過囉，明天再來！</div>':''}<div class="acts"><a class="btn" href="#buy">去下單</a><button class="btn alt" id="fbrew">看怎麼泡</button></div></div>`;
+  $('fbrew').onclick=()=>{tea=G2?'oolong':'black';way='hot';show();$('brew').scrollIntoView({behavior:'smooth'})};
+}
+function fStart(){
+  fbox.innerHTML=`<div class="fstart"><div class="tube" id="tube" aria-hidden="true"></div><p>雞腿店長幫你搖一支今天的茶籤</p><button class="btn" id="fgo">搖一搖抽籤</button></div>`;
+  $('fgo').onclick=()=>{
+    $('fgo').disabled=true;$('fgo').textContent='搖搖搖…';$('tube').classList.add('shake');
+    setTimeout(()=>{const i=Math.floor(Math.random()*F.length);fSave(i);fResult(i,false);$('fh').focus({preventScroll:true})},1200);
+  };
+}
+const fi=fLoad();
+if(fi!==null&&F[fi])fResult(fi,true);else fStart();
+}
+</script>
+<script data-goatcounter="https://yisha.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+
+</body></html>
