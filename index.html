@@ -63,17 +63,17 @@ html body #art{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 nav{position:sticky;top:0;z-index:5;background:var(--milk);color:var(--ink)}
 nav .in{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;flex-wrap:wrap}
 nav .brand{font:22px var(--px);text-decoration:none}
-nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 nav li a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font:18px var(--px);opacity:.8}
 nav li a:hover{opacity:1}
 nav li{display:flex;align-items:center}
 nav li+li::before{content:"｜";color:var(--muted);opacity:.6;font-size:16px}
 .mode{font:18px var(--px);min-height:40px;padding:0 12px;border:0;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
-@media (max-width:600px){nav .in{gap:0 8px;padding-block:4px}nav ul{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav li{flex:none}nav li a{padding:0 8px;min-height:40px}.mode{min-height:36px}}
+@media (max-width:600px){nav .in{gap:0 8px;padding-block:4px}nav li a{padding:0 8px;min-height:40px}.mode{min-height:36px}}
 </style>
 <nav aria-label="主選單"><div class="in">
   <a class="brand" href="#top">茶包小舖</a>
-  <ul><li><a href="#buy">購買</a></li><li><a href="#tea">兩款茶</a></li><li><a href="#quiz">小遊戲</a></li><li><a href="#brew">怎麼泡</a></li><li><a href="#line">客服</a></li></ul><button class="mode" id="mode" aria-pressed="true">☀ 淺色</button>
+  <ul><li><a href="#buy">購買</a></li></ul><button class="mode" id="mode" aria-pressed="true">☀ 淺色</button>
 </div></nav>
 
 <style>
